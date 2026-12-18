@@ -5,11 +5,13 @@
 import datetime as dt, pathlib, random, sqlite3
 
 random.seed(42)
-DB = pathlib.Path("sales.db")
+ROOT = pathlib.Path(__file__).resolve().parent
+schema = (ROOT / "schema.sql").read_text(encoding="utf-8")
+DB = ROOT / "sales.db"
 if DB.exists():
     DB.unlink()
 con = sqlite3.connect(DB)
-con.executescript(pathlib.Path("sql/schema.sql").read_text())
+con.executescript(schema)
 
 countries = ["South Africa", "Nigeria", "Kenya", "France", "Belgium", "DR Congo", "Germany", "Brazil"]
 cats = {"Electronics": (30, 400), "Home": (10, 120), "Fitness": (8, 90), "Books": (5, 40), "Beauty": (6, 70)}

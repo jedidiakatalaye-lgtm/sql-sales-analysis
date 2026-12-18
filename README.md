@@ -13,8 +13,10 @@ python build_db.py       # creates sales.db
 python run_queries.py    # runs all queries, saves results/*.csv
 ```
 
+The CSVs at the repository root are checked-in examples. The second command writes fresh exports to `results/`.
+
 ## Schema
-`customers` -> `orders` -> `order_items` -> `products` (see `sql/schema.sql`).
+`customers` -> `orders` -> `order_items` -> `products` (see [schema.sql](schema.sql)).
 Revenue = quantity x price x (1 - discount), completed orders only.
 
 ## Queries and what they answer
@@ -32,7 +34,7 @@ Revenue = quantity x price x (1 - discount), completed orders only.
 - **The top 25% of customers generate ~56% of revenue**; the bottom 25% generate ~5%. Retention of high-value customers matters most.
 - **November and December roughly double monthly revenue** versus October (about $31k and $39k vs $17k), a clear seasonal peak to plan stock and campaigns around.
 - **Cancellations run 7-8% and returns 5-6% in every category**; Beauty is slightly highest on both, so no category is an outlier.
-- **Cohort retention is weak**: for example, of 18 customers who first ordered in Feb 2025, 9 ordered again the next month and 5 by month three (see `results/04_cohort_retention.csv`).
+- **Cohort retention is weak**: for example, of 18 customers who first ordered in Feb 2025, 9 ordered again the next month and 5 in month three (see [04_cohort_retention.csv](04_cohort_retention.csv)).
 
 ## Next steps
 Build a Tableau or Power BI dashboard on these results and link it here.
